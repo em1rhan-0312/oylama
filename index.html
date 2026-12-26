@@ -1,445 +1,463 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9/A Sınıf Referandumu • Fatih İşçimen</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #FAFAFA;
-            color: #0F172A;
-            font-family: 'Inter', sans-serif;
-        }
-        .bar-transition {
-            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .live-dot {
-            animation: pulse-dot 1.8s infinite ease-in-out;
-        }
-        @keyframes pulse-dot {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-slate-900 selection:text-white">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9/A Sandık — Fatih İşçimen</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --ok: #1d4ed8;
+      --ok-bg: #eff6ff;
+    }
 
-    <!-- 1) MİNİMAL ÜST BANT (HEADER) -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-xl mx-auto px-5 h-14 flex items-center justify-between">
-            <span class="text-sm font-bold tracking-tight text-slate-900">
-                9/A Sınıf Seçim Kurulu
-            </span>
-            <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
-                <span class="text-xs font-medium text-slate-600">Canlı Oylama</span>
-            </div>
-        </div>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .candidate {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111827;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-wrap.no-img img { display: none; }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stats {
+      margin-top: 18px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #eef0f3;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .bar-out { background: var(--danger); transition: width 0.25s ease; }
+    .bar-in  { background: var(--ok); transition: width 0.25s ease; }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .choice-btn.active.out {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .choice-btn.active.in {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .submit-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--text);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .section-top h2 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filters button {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .filters button.active {
+      color: var(--text);
+      border-color: var(--text);
+      font-weight: 600;
+    }
+
+    .log {
+      display: grid;
+      gap: 10px;
+    }
+
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag.out { background: var(--danger-bg); color: var(--danger); }
+    .tag.in  { background: var(--ok-bg); color: var(--ok); }
+
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">9/A Oylama</span>
+      <span class="badge" id="connStatus">Bağlanıyor...</span>
     </header>
 
-    <!-- ANA İÇERİK -->
-    <main class="flex-1 max-w-xl w-full mx-auto px-5 py-10 space-y-6">
-
-        <!-- Bilgilendirme Mesaj Kutusu (alert() yerine) -->
-        <div id="status-banner" class="hidden rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
-            <span id="status-text"></span>
-            <button onclick="hideStatusBanner()" class="opacity-60 hover:opacity-100 text-xs font-bold px-1">✕</button>
+    <section class="card">
+      <div class="candidate">
+        <div class="avatar-wrap" id="avatarWrap">
+          <img src="fatih.jpg" alt="Fatih İşçimen" onload="this.parentElement.classList.remove('no-img')" onerror="this.parentElement.classList.add('no-img')" />
+          <span>Fİ</span>
         </div>
+        <div>
+          <h1>Fatih İşçimen</h1>
+          <p class="sub">Sınıftan atılma referandumu · 9/A</p>
+        </div>
+      </div>
 
-        <!-- 2) ADAY KARTI -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-8 text-center">
-            <!-- 
-                FOTOĞRAF NASIL EKLENİR?
-                1. Fatih'in fotoğrafının adını "fatih.jpg" yap.
-                2. Bu HTML dosyasıyla aynı klasöre (GitHub'da aynı repo'ya) koy.
-                3. Eğer fatih.jpg bulunamazsa aşağıdaki onerror kodu devreye girer ve şık bir "Fİ" monogramı gösterir.
-            -->
-            <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border border-slate-200 bg-slate-900 flex items-center justify-center mb-4">
-                <img 
-                    src="fatih.jpg" 
-                    alt="Fatih İşçimen" 
-                    class="w-full h-full object-cover"
-                    onerror="this.style.display='none'; document.getElementById('fallback-monogram').style.display='flex';"
-                >
-                <div 
-                    id="fallback-monogram" 
-                    style="display: none;" 
-                    class="w-full h-full bg-slate-900 text-white items-center justify-center text-2xl font-bold tracking-tight select-none"
-                >
-                    Fİ
-                </div>
+      <div class="stats">
+        <div class="stat-row">
+          <span>Atılsın: <strong id="outCount">0</strong> (<span id="outPct">0%</span>)</span>
+          <span>Kalsın: <strong id="inCount">0</strong> (<span id="inPct">0%</span>)</span>
+        </div>
+        <div class="bar">
+          <div class="bar-out" id="barOut" style="width: 0%"></div>
+          <div class="bar-in" id="barIn" style="width: 0%"></div>
+        </div>
+        <div class="meta">Toplam oy: <strong id="totalCount">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="voteForm">
+        <input type="text" id="voterName" placeholder="Adın veya lakabın" maxlength="40" required />
+        <div class="choices">
+          <button type="button" class="choice-btn out" data-vote="atilsin">Atılsın</button>
+          <button type="button" class="choice-btn in" data-vote="kalsin">Kalsın</button>
+        </div>
+        <textarea id="reason" placeholder="Kısa gerekçe (isteğe bağlı)" maxlength="200"></textarea>
+        <button type="submit" class="submit-btn" id="submitBtn">Oyu Kaydet</button>
+        <div class="status" id="formStatus"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-top">
+        <h2>Sandık Tutanağı</h2>
+        <div class="filters">
+          <button type="button" class="active" data-filter="all">Tümü</button>
+          <button type="button" data-filter="atilsin">Atılsın</button>
+          <button type="button" data-filter="kalsin">Kalsın</button>
+        </div>
+      </div>
+      <div class="log" id="voteLog">
+        <div class="meta">Henüz oy yok.</div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBtgXx00d63ZaLCWnmiBgfn3eI2ijFrkh8",
+      authDomain: "fatihiscimen-d5908.firebaseapp.com",
+      projectId: "fatihiscimen-d5908",
+      storageBucket: "fatihiscimen-d5908.firebasestorage.app",
+      messagingSenderId: "1047458979023",
+      appId: "1:1047458979023:web:39543772e94bd02cabebba",
+      measurementId: "G-6NFJPW5NXX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const votesRef = collection(db, "votes_9a_fatih");
+
+    let selectedVote = null;
+    let currentFilter = "all";
+    let allVotes = [];
+
+    const choiceButtons = document.querySelectorAll(".choice-btn");
+    choiceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedVote = btn.dataset.vote;
+        choiceButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filters button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLog();
+      });
+    });
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderStats() {
+      const out = allVotes.filter((v) => v.vote === "atilsin").length;
+      const inn = allVotes.filter((v) => v.vote === "kalsin").length;
+      const total = out + inn;
+
+      const outPct = total ? Math.round((out / total) * 100) : 0;
+      const inPct = total ? 100 - outPct : 0;
+
+      document.getElementById("outCount").textContent = out;
+      document.getElementById("inCount").textContent = inn;
+      document.getElementById("totalCount").textContent = total;
+      document.getElementById("outPct").textContent = `${outPct}%`;
+      document.getElementById("inPct").textContent = `${inPct}%`;
+      document.getElementById("barOut").style.width = `${outPct}%`;
+      document.getElementById("barIn").style.width = `${inPct}%`;
+    }
+
+    function renderLog() {
+      const logEl = document.getElementById("voteLog");
+      const filtered = currentFilter === "all"
+        ? allVotes
+        : allVotes.filter((v) => v.vote === currentFilter);
+
+      if (!filtered.length) {
+        logEl.innerHTML = `<div class="meta">Bu filtrede kayıt yok.</div>`;
+        return;
+      }
+
+      logEl.innerHTML = filtered.map((v) => {
+        const isOut = v.vote === "atilsin";
+        const dateStr = v.createdAt?.toDate
+          ? v.createdAt.toDate().toLocaleString("tr-TR", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" })
+          : "şimdi";
+
+        return `
+          <div class="log-item">
+            <div class="log-head">
+              <strong>${escapeHtml(v.name || "Anonim")}</strong>
+              <span class="tag ${isOut ? "out" : "in"}">${isOut ? "Atılsın" : "Kalsın"}</span>
             </div>
+            ${v.reason ? `<div>${escapeHtml(v.reason)}</div>` : ""}
+            <div class="meta">${dateStr}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
-            <h1 class="text-xl font-bold tracking-tight text-slate-900">Fatih İşçimen</h1>
-            <p class="text-sm text-slate-500 mt-1">9/A Sınıfı • Referandum</p>
-        </section>
+    const q = query(votesRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, (snap) => {
+      document.getElementById("connStatus").textContent = "Canlı";
+      allVotes = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      renderStats();
+      renderLog();
+    }, (err) => {
+      document.getElementById("connStatus").textContent = "Bağlantı hatası";
+      console.error(err);
+    });
 
-        <!-- 3) MİNİMALİST CANLI SONUÇLAR -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
-            <div class="flex items-baseline justify-between">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Anlık Sonuçlar</h2>
-                <span class="text-xs font-medium text-slate-500">
-                    Toplam <strong id="total-votes" class="text-slate-900 font-semibold tabular-nums">0</strong> oy
-                </span>
-            </div>
+    const form = document.getElementById("voteForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBtn");
+      const name = document.getElementById("voterName").value.trim();
+      const reason = document.getElementById("reason").value.trim();
 
-            <!-- İnce Çift Renkli İlerleme Çubuğu -->
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
-                <div id="bar-evet" class="h-full bg-red-600 bar-transition" style="width: 0%"></div>
-                <div id="bar-hayir" class="h-full bg-emerald-600 bar-transition" style="width: 0%"></div>
-            </div>
+      if (!selectedVote) {
+        statusEl.textContent = "Önce 'Atılsın' veya 'Kalsın' seç.";
+        return;
+      }
 
-            <!-- Yüzde ve Sayılar -->
-            <div class="flex items-center justify-between text-sm">
-                <div>
-                    <div class="flex items-center gap-1.5 text-slate-600 text-xs font-medium">
-                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                        Atılsın
-                    </div>
-                    <div class="mt-0.5 flex items-baseline gap-1.5">
-                        <span id="percent-evet" class="text-xl font-bold text-slate-900 tabular-nums">%0,0</span>
-                        <span id="count-evet" class="text-xs text-slate-400 tabular-nums">(0)</span>
-                    </div>
-                </div>
+      submitBtn.disabled = true;
+      statusEl.textContent = "Kaydediliyor...";
 
-                <div class="text-right">
-                    <div class="flex items-center justify-end gap-1.5 text-slate-600 text-xs font-medium">
-                        Kalsın
-                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-                    </div>
-                    <div class="mt-0.5 flex items-baseline justify-end gap-1.5">
-                        <span id="count-hayir" class="text-xs text-slate-400 tabular-nums">(0)</span>
-                        <span id="percent-hayir" class="text-xl font-bold text-slate-900 tabular-nums">%0,0</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4) BASİT OY KULLANMA FORMU -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">Oy Kullan</h2>
-                <span id="vote-lock-badge" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-                    Oy kullanıldı
-                </span>
-            </div>
-
-            <div class="space-y-3">
-                <input 
-                    type="text" 
-                    id="voter-name" 
-                    maxlength="40"
-                    placeholder="Ad Soyad veya Lakap *" 
-                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-400 outline-none transition placeholder:text-slate-400"
-                >
-                <input 
-                    type="text" 
-                    id="voter-reason" 
-                    maxlength="120"
-                    placeholder="Kısa gerekçe (isteğe bağlı)" 
-                    class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-slate-400 outline-none transition placeholder:text-slate-400"
-                >
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1">
-                <button 
-                    id="btn-evet" 
-                    onclick="submitVote('evet')" 
-                    class="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                >
-                    Atılsın
-                </button>
-                <button 
-                    id="btn-hayir" 
-                    onclick="submitVote('hayir')" 
-                    class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                >
-                    Kalsın
-                </button>
-            </div>
-        </section>
-
-        <!-- 5) SON OYLAR (TUTANAK) -->
-        <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Son Oylar (Tutanak)
-                </h2>
-
-                <!-- Filtre Sekmeleri -->
-                <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg text-xs font-medium">
-                    <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">
-                        Tümü
-                    </button>
-                    <button onclick="setFilter('evet')" id="filter-evet" class="filter-btn px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">
-                        Atılsın
-                    </button>
-                    <button onclick="setFilter('hayir')" id="filter-hayir" class="filter-btn px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">
-                        Kalsın
-                    </button>
-                </div>
-            </div>
-
-            <div id="voters-list" class="divide-y divide-slate-100">
-                <div class="py-10 text-center text-sm text-slate-400">
-                    Oylar yükleniyor...
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ALT BİLGİ -->
-    <footer class="py-8 px-5 text-center text-xs text-slate-400">
-        9/A Sınıf Referandumu • Eğlence amaçlıdır
-    </footer>
-
-    <!-- FIREBASE GERÇEK ZAMANLI VERİTABANI -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // =========================================================================
-        // GITHUB PAGES İÇİN FIREBASE AYARLARI:
-        // Kendi Firebase projenden aldığın firebaseConfig objesini aşağıya yapıştır.
-        // =========================================================================
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : {
-                // apiKey: "BURAYA_API_KEY",
-                // authDomain: "PROJE_ADI.firebaseapp.com",
-                // projectId: "PROJE_ADI",
-                // storageBucket: "PROJE_ADI.appspot.com",
-                // messagingSenderId: "123456789",
-                // appId: "1:123456789:web:abcdef"
-            };
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sinif-9a-referandum';
-        const STORAGE_KEY_VOTED = 'sinif9a_fatih_voted';
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let allVotes = [];
-        let activeFilter = 'all';
-
-        // Yardımcı Fonksiyonlar
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function formatPercent(val) {
-            return '%' + val.toFixed(1).replace('.', ',');
-        }
-
-        function formatTime(ts) {
-            if (!ts) return '';
-            const d = new Date(ts);
-            return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) + ' • ' +
-                   d.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' });
-        }
-
-        window.showStatusBanner = function(text, type = 'success') {
-            const banner = document.getElementById('status-banner');
-            const textEl = document.getElementById('status-text');
-            textEl.textContent = text;
-            banner.className = type === 'error'
-                ? 'rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 bg-red-50 border-red-200 text-red-700'
-                : 'rounded-xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3 bg-emerald-50 border-emerald-200 text-emerald-700';
-            banner.classList.remove('hidden');
-        };
-
-        window.hideStatusBanner = function() {
-            document.getElementById('status-banner').classList.add('hidden');
-        };
-
-        // Aynı tarayıcıdan tekrar oy verilmesini engelle
-        function checkAlreadyVoted() {
-            if (localStorage.getItem(STORAGE_KEY_VOTED) === 'true') {
-                document.getElementById('vote-lock-badge').classList.remove('hidden');
-                document.getElementById('btn-evet').disabled = true;
-                document.getElementById('btn-hayir').disabled = true;
-                document.getElementById('voter-name').disabled = true;
-                document.getElementById('voter-reason').disabled = true;
-                return true;
-            }
-            return false;
-        }
-
-        // Sonuçları ve listeyi güncelle
-        function renderResults() {
-            const total = allVotes.length;
-            const evetCount = allVotes.filter(v => v.choice === 'evet').length;
-            const hayirCount = allVotes.filter(v => v.choice === 'hayir').length;
-
-            const evetPct = total > 0 ? (evetCount / total) * 100 : 0;
-            const hayirPct = total > 0 ? (hayirCount / total) * 100 : 0;
-
-            document.getElementById('total-votes').textContent = total;
-            document.getElementById('percent-evet').textContent = formatPercent(evetPct);
-            document.getElementById('percent-hayir').textContent = formatPercent(hayirPct);
-            document.getElementById('count-evet').textContent = `(${evetCount})`;
-            document.getElementById('count-hayir').textContent = `(${hayirCount})`;
-
-            document.getElementById('bar-evet').style.width = `${evetPct}%`;
-            document.getElementById('bar-hayir').style.width = `${hayirPct}%`;
-
-            renderList();
-        }
-
-        function renderList() {
-            const listEl = document.getElementById('voters-list');
-            let filtered = allVotes;
-
-            if (activeFilter === 'evet') filtered = allVotes.filter(v => v.choice === 'evet');
-            if (activeFilter === 'hayir') filtered = allVotes.filter(v => v.choice === 'hayir');
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="py-10 text-center text-sm text-slate-400">Henüz oy kaydı yok.</div>`;
-                return;
-            }
-
-            listEl.innerHTML = filtered.map(v => {
-                const isEvet = v.choice === 'evet';
-                const badgeClass = isEvet
-                    ? 'bg-red-50 text-red-700 border-red-200'
-                    : 'bg-emerald-50 text-emerald-700 border-emerald-200';
-                const badgeLabel = isEvet ? 'Atılsın' : 'Kalsın';
-
-                return `
-                    <div class="px-6 py-4 flex items-start justify-between gap-4">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-sm font-semibold text-slate-900">${escapeHtml(v.name)}</span>
-                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${badgeClass}">
-                                    ${badgeLabel}
-                                </span>
-                            </div>
-                            ${v.reason ? `<p class="text-xs text-slate-500 mt-1 break-words">${escapeHtml(v.reason)}</p>` : ''}
-                        </div>
-                        <span class="text-[11px] text-slate-400 whitespace-nowrap shrink-0 mt-0.5">
-                            ${formatTime(v.createdAt)}
-                        </span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.setFilter = function(filter) {
-            activeFilter = filter;
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.className = 'filter-btn px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition';
-            });
-            document.getElementById(`filter-${filter}`).className =
-                'filter-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition';
-            renderList();
-        };
-
-        // Oy gönderme
-        window.submitVote = async function(choice) {
-            if (checkAlreadyVoted()) {
-                window.showStatusBanner("Bu cihazdan zaten oy kullanılmış.", "error");
-                return;
-            }
-
-            const nameInput = document.getElementById('voter-name');
-            const reasonInput = document.getElementById('voter-reason');
-            const name = nameInput.value.trim();
-            const reason = reasonInput.value.trim();
-
-            if (name.length < 2) {
-                window.showStatusBanner("Lütfen geçerli bir ad veya lakap girin.", "error");
-                nameInput.focus();
-                return;
-            }
-
-            document.getElementById('btn-evet').disabled = true;
-            document.getElementById('btn-hayir').disabled = true;
-
-            try {
-                if (db && currentUser) {
-                    const votesRef = collection(db, 'artifacts', appId, 'public', 'data', 'fatih_votes');
-                    await addDoc(votesRef, {
-                        name,
-                        reason,
-                        choice,
-                        createdAt: Date.now(),
-                        voterUid: currentUser.uid
-                    });
-                } else {
-                    allVotes.unshift({ name, reason, choice, createdAt: Date.now() });
-                    renderResults();
-                }
-
-                localStorage.setItem(STORAGE_KEY_VOTED, 'true');
-                checkAlreadyVoted();
-                window.showStatusBanner("Oyunuz kaydedildi.", "success");
-            } catch (err) {
-                console.error("Oy hatası:", err);
-                document.getElementById('btn-evet').disabled = false;
-                document.getElementById('btn-hayir').disabled = false;
-                window.showStatusBanner("Bağlantı hatası. Tekrar deneyin.", "error");
-            }
-        };
-
-        // Uygulama başlatma
-        async function initApp() {
-            checkAlreadyVoted();
-
-            if (!firebaseConfig || !firebaseConfig.projectId) {
-                renderResults();
-                return;
-            }
-
-            try {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                currentUser = auth.currentUser;
-                if (!currentUser) return;
-
-                const votesRef = collection(db, 'artifacts', appId, 'public', 'data', 'fatih_votes');
-                onSnapshot(votesRef, (snapshot) => {
-                    const loaded = [];
-                    snapshot.forEach((doc) => loaded.push({ id: doc.id, ...doc.data() }));
-                    loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    allVotes = loaded;
-                    renderResults();
-                }, (error) => {
-                    console.error("Dinleme hatası:", error);
-                });
-            } catch (err) {
-                console.error("Firebase başlatma hatası:", err);
-                renderResults();
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+      try {
+        await addDoc(votesRef, {
+          name,
+          vote: selectedVote,
+          reason,
+          createdAt: serverTimestamp()
+        });
+        form.reset();
+        selectedVote = null;
+        choiceButtons.forEach((b) => b.classList.remove("active"));
+        statusEl.textContent = "Oyun sandığa işlendi.";
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = "Kayıt başarısız. Firestore kurallarını kontrol et.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

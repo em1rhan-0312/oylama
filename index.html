@@ -6,15 +6,23 @@
   <title>9/A Sandık — Fatih İşçimen</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #b91c1c;
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
       --danger-bg: #fef2f2;
-      --ok: #1d4ed8;
+      --danger-border: #fecaca;
+      --ok: #2563eb;
+      --ok-dark: #1d4ed8;
       --ok-bg: #eff6ff;
+      --ok-border: #bfdbfe;
+      --live: #16a34a;
+      --live-bg: #f0fdf4;
     }
 
     * { box-sizing: border-box; }
@@ -22,43 +30,114 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top left, rgba(220, 38, 38, 0.06), transparent 35%),
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.07), transparent 35%),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Üst Resmi Şerit */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      border-bottom: 3px solid var(--danger);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-tag {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .live-badge.online .dot {
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    .live-badge.error .dot {
+      background: #f87171;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
     }
 
     .wrap {
       max-width: 680px;
-      margin: 40px auto;
+      margin: 24px auto 0;
       padding: 0 16px;
-    }
-
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 22px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
+    /* Aday Kartı */
     .candidate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .candidate-left {
       display: flex;
       align-items: center;
       gap: 16px;
@@ -66,67 +145,154 @@
 
     .avatar-wrap {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--danger), var(--ok));
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: #111827;
+      background: var(--navy);
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 20px;
-      flex-shrink: 0;
+      font-size: 22px;
+      border: 2px solid #fff;
     }
 
-    .avatar-wrap img {
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .avatar-wrap.no-img img { display: none; }
+    .avatar-inner.no-img img { display: none; }
+    .avatar-inner:not(.no-img) span { display: none; }
 
     h1 {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
     }
 
     .sub {
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       font-size: 14px;
       color: var(--muted);
     }
 
-    .stats {
-      margin-top: 18px;
+    .share-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .stat-row {
+    .share-btn:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* İstatistik Kutuları */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-box.out {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .stat-box.in {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-box.out .stat-label { color: var(--danger); }
+    .stat-box.in .stat-label { color: var(--ok); }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 2px;
       display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      margin-bottom: 6px;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-box.out .stat-val { color: var(--danger-dark); }
+    .stat-box.in .stat-val { color: var(--ok-dark); }
+
+    .stat-pct {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
     }
 
     .bar {
-      height: 10px;
-      background: #eef0f3;
+      height: 12px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
       display: flex;
-      margin-bottom: 10px;
+      margin-top: 14px;
     }
 
-    .bar-out { background: var(--danger); transition: width 0.25s ease; }
-    .bar-in  { background: var(--ok); transition: width 0.25s ease; }
+    .bar-out {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      transition: width 0.35s ease;
+    }
 
-    .meta {
+    .bar-in {
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      transition: width 0.35s ease;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    /* Form */
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 700;
     }
 
     form {
@@ -136,13 +302,21 @@
 
     input, textarea {
       width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
       font-size: 14px;
       font-family: inherit;
-      background: #fff;
+      background: #f8fafc;
       color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
     }
 
     textarea { min-height: 76px; resize: vertical; }
@@ -154,51 +328,103 @@
     }
 
     .choice-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 14px;
-      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      color: var(--text);
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .choice-btn.active.out {
-      border-color: var(--danger);
+    .choice-btn.out {
       background: var(--danger-bg);
+      border-color: var(--danger-border);
       color: var(--danger);
     }
 
-    .choice-btn.active.in {
-      border-color: var(--ok);
+    .choice-btn.out:hover {
+      border-color: var(--danger);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.out.active {
+      background: var(--danger);
+      border-color: var(--danger-dark);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
+    }
+
+    .choice-btn.in {
       background: var(--ok-bg);
+      border-color: var(--ok-border);
       color: var(--ok);
+    }
+
+    .choice-btn.in:hover {
+      border-color: var(--ok);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.in.active {
+      background: var(--ok);
+      border-color: var(--ok-dark);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
     }
 
     .submit-btn {
       border: 0;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      background: var(--text);
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--navy) 0%, #334155 100%);
       color: #fff;
       cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
     }
 
-    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.24);
+    }
 
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 18px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .status.ok { color: var(--live); }
+    .status.err { color: var(--danger); }
+
+    /* Sandık Tutanağı */
     .section-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .section-top h2 {
       margin: 0;
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 700;
     }
 
     .filters {
@@ -208,18 +434,32 @@
 
     .filters button {
       border: 1px solid var(--border);
-      background: #fff;
+      background: #f8fafc;
       border-radius: 8px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       color: var(--muted);
+      transition: all 0.15s ease;
     }
 
-    .filters button.active {
-      color: var(--text);
-      border-color: var(--text);
-      font-weight: 600;
+    .filters button.active[data-filter="all"] {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .filters button.active[data-filter="atilsin"] {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .filters button.active[data-filter="kalsin"] {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
     }
 
     .log {
@@ -229,68 +469,109 @@
 
     .log-item {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-left: 4px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
       font-size: 14px;
+      background: #fff;
     }
+
+    .log-item.out { border-left-color: var(--danger); }
+    .log-item.in { border-left-color: var(--ok); }
 
     .log-head {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 4px;
     }
 
     .tag {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
       border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
-    .tag.out { background: var(--danger-bg); color: var(--danger); }
-    .tag.in  { background: var(--ok-bg); color: var(--ok); }
+    .tag.out { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+    .tag.in  { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
 
-    .status {
-      font-size: 13px;
+    .log-reason {
+      color: #334155;
+      margin: 4px 0;
+    }
+
+    .meta {
+      font-size: 12px;
       color: var(--muted);
-      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <span class="badge">9/A Oylama</span>
-      <span class="badge" id="connStatus">Bağlanıyor...</span>
-    </header>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">9/A SSK</span>
+        <span>Sınıf Seçim Kurulu</span>
+      </div>
+      <div class="live-badge" id="connBadge">
+        <span class="dot"></span>
+        <span id="connStatus">Bağlanıyor...</span>
+      </div>
+    </div>
+  </header>
 
+  <main class="wrap">
     <section class="card">
       <div class="candidate">
-        <div class="avatar-wrap" id="avatarWrap">
-          <img src="fatih.jpg" alt="Fatih İşçimen" onload="this.parentElement.classList.remove('no-img')" onerror="this.parentElement.classList.add('no-img')" />
-          <span>Fİ</span>
+        <div class="candidate-left">
+          <div class="avatar-wrap">
+            <div class="avatar-inner" id="avatarInner">
+              <img src="fatih.jpg" alt="Fatih İşçimen" onload="this.parentElement.classList.remove('no-img')" onerror="this.parentElement.classList.add('no-img')" />
+              <span>Fİ</span>
+            </div>
+          </div>
+          <div>
+            <h1>Fatih İşçimen</h1>
+            <p class="sub">Sınıftan atılma referandumu · 9/A</p>
+          </div>
         </div>
-        <div>
-          <h1>Fatih İşçimen</h1>
-          <p class="sub">Sınıftan atılma referandumu · 9/A</p>
+        <button type="button" class="share-btn" id="shareBtn">Sonucu Paylaş</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box out">
+          <div class="stat-label">Atılsın</div>
+          <div class="stat-val">
+            <span id="outCount">0</span>
+            <span class="stat-pct" id="outPct">0%</span>
+          </div>
+        </div>
+        <div class="stat-box in">
+          <div class="stat-label">Kalsın</div>
+          <div class="stat-val">
+            <span id="inCount">0</span>
+            <span class="stat-pct" id="inPct">0%</span>
+          </div>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-row">
-          <span>Atılsın: <strong id="outCount">0</strong> (<span id="outPct">0%</span>)</span>
-          <span>Kalsın: <strong id="inCount">0</strong> (<span id="inPct">0%</span>)</span>
-        </div>
-        <div class="bar">
-          <div class="bar-out" id="barOut" style="width: 0%"></div>
-          <div class="bar-in" id="barIn" style="width: 0%"></div>
-        </div>
-        <div class="meta">Toplam oy: <strong id="totalCount">0</strong></div>
+      <div class="bar">
+        <div class="bar-out" id="barOut" style="width: 0%"></div>
+        <div class="bar-in" id="barIn" style="width: 0%"></div>
+      </div>
+
+      <div class="meta-row">
+        <span>Toplam geçerli oy: <strong id="totalCount">0</strong></span>
+        <span id="leadText">İlk oy bekleniyor</span>
       </div>
     </section>
 
     <section class="card">
+      <h2 class="card-title">Oyunu Kullan</h2>
       <form id="voteForm">
         <input type="text" id="voterName" placeholder="Adın veya lakabın" maxlength="40" required />
         <div class="choices">
@@ -298,7 +579,7 @@
           <button type="button" class="choice-btn in" data-vote="kalsin">Kalsın</button>
         </div>
         <textarea id="reason" placeholder="Kısa gerekçe (isteğe bağlı)" maxlength="200"></textarea>
-        <button type="submit" class="submit-btn" id="submitBtn">Oyu Kaydet</button>
+        <button type="submit" class="submit-btn" id="submitBtn">Oyu Sandığa Gönder</button>
         <div class="status" id="formStatus"></div>
       </form>
     </section>
@@ -316,7 +597,7 @@
         <div class="meta">Henüz oy yok.</div>
       </div>
     </section>
-  </div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -381,6 +662,12 @@
       document.getElementById("inPct").textContent = `${inPct}%`;
       document.getElementById("barOut").style.width = `${outPct}%`;
       document.getElementById("barIn").style.width = `${inPct}%`;
+
+      const leadEl = document.getElementById("leadText");
+      if (total === 0) leadEl.textContent = "İlk oy bekleniyor";
+      else if (out > inn) leadEl.textContent = "Önde: Atılsın";
+      else if (inn > out) leadEl.textContent = "Önde: Kalsın";
+      else leadEl.textContent = "Durum: Başa baş";
     }
 
     function renderLog() {
@@ -401,12 +688,12 @@
           : "şimdi";
 
         return `
-          <div class="log-item">
+          <div class="log-item ${isOut ? "out" : "in"}">
             <div class="log-head">
               <strong>${escapeHtml(v.name || "Anonim")}</strong>
               <span class="tag ${isOut ? "out" : "in"}">${isOut ? "Atılsın" : "Kalsın"}</span>
             </div>
-            ${v.reason ? `<div>${escapeHtml(v.reason)}</div>` : ""}
+            ${v.reason ? `<div class="log-reason">${escapeHtml(v.reason)}</div>` : ""}
             <div class="meta">${dateStr}</div>
           </div>
         `;
@@ -414,14 +701,37 @@
     }
 
     const q = query(votesRef, orderBy("createdAt", "desc"));
+    const connBadge = document.getElementById("connBadge");
+    const connStatus = document.getElementById("connStatus");
+
     onSnapshot(q, (snap) => {
-      document.getElementById("connStatus").textContent = "Canlı";
+      connBadge.className = "live-badge online";
+      connStatus.textContent = "Canlı";
       allVotes = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
       renderStats();
       renderLog();
     }, (err) => {
-      document.getElementById("connStatus").textContent = "Bağlantı hatası";
+      connBadge.className = "live-badge error";
+      connStatus.textContent = "Bağlantı hatası";
       console.error(err);
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const out = allVotes.filter((v) => v.vote === "atilsin").length;
+      const inn = allVotes.filter((v) => v.vote === "kalsin").length;
+      const total = out + inn;
+      const outPct = total ? Math.round((out / total) * 100) : 0;
+      const inPct = total ? 100 - outPct : 0;
+
+      const text = `9/A Sandık — Fatih İşçimen\nAtılsın: ${out} (%${outPct})\nKalsın: ${inn} (%${inPct})\nToplam: ${total} oy\n${window.location.href}`;
+      const btn = document.getElementById("shareBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Kopyalandı!";
+      } catch {
+        btn.textContent = "Kopyalanamadı";
+      }
+      setTimeout(() => { btn.textContent = "Sonucu Paylaş"; }, 1800);
     });
 
     const form = document.getElementById("voteForm");
@@ -433,11 +743,13 @@
       const reason = document.getElementById("reason").value.trim();
 
       if (!selectedVote) {
+        statusEl.className = "status err";
         statusEl.textContent = "Önce 'Atılsın' veya 'Kalsın' seç.";
         return;
       }
 
       submitBtn.disabled = true;
+      statusEl.className = "status";
       statusEl.textContent = "Kaydediliyor...";
 
       try {
@@ -450,9 +762,11 @@
         form.reset();
         selectedVote = null;
         choiceButtons.forEach((b) => b.classList.remove("active"));
+        statusEl.className = "status ok";
         statusEl.textContent = "Oyun sandığa işlendi.";
       } catch (err) {
         console.error(err);
+        statusEl.className = "status err";
         statusEl.textContent = "Kayıt başarısız. Firestore kurallarını kontrol et.";
       } finally {
         submitBtn.disabled = false;
